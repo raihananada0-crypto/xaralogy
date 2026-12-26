@@ -509,7 +509,7 @@
   </div>
 
   <script>
-    var IS_GAS = typeof google !== 'undefined' && google.script && google.script.run;
+    var IS_GAS = typeof google !== 'undefined' && google.script && fetch(API_URL,;
 var publicState = null, adminState = null, adminToken = null, activeDay = 'Senin';
 
 var MOCK_DATA = {
@@ -615,7 +615,7 @@ function handleGlobalSearch(e) {
 
 function loadPublicData() {
   if (IS_GAS) {
-    google.script.run
+    fetch(API_URL,
       .withSuccessHandler(function (d) { publicState = d; renderAllPublic(); })
       .withFailureHandler(function () { publicState = cloneObj(MOCK_DATA); renderAllPublic(); })
       .getPublicData();
@@ -756,7 +756,7 @@ function handleMenfessSubmit(e) {
     }
   }
   if (IS_GAS) {
-    google.script.run.withSuccessHandler(done).withFailureHandler(function (err) { done({ success: false, message: err.message }); }).submitMenfess(payload);
+    fetch(API_URL,.withSuccessHandler(done).withFailureHandler(function (err) { done({ success: false, message: err.message }); }).submitMenfess(payload);
   } else {
     setTimeout(function () { done({ success: true, message: 'Menfess terkirim & langsung tampil!', item: payload }); }, 200);
   }
@@ -790,7 +790,7 @@ function handleGuestbookSubmit(e) {
     showToast((r && r.message) ? r.message : 'Terkirim.');
     if (r && r.success) { document.getElementById('guestbookForm').reset(); updateGbCounter(); }
   }
-  if (IS_GAS) google.script.run.withSuccessHandler(done).submitGuestbook(payload);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(done).submitGuestbook(payload);
   else done({ success: true, message: 'Mode demo: Pesan masuk moderasi admin.' });
 }
 
@@ -828,7 +828,7 @@ function handleAdminLogin(e) {
     showAdminDashboard();
   }
   if (IS_GAS) {
-    google.script.run.withSuccessHandler(done).withFailureHandler(function (err) { showToast(err.message); }).adminLogin(u, p);
+    fetch(API_URL,.withSuccessHandler(done).withFailureHandler(function (err) { showToast(err.message); }).adminLogin(u, p);
   } else if (u.toLowerCase() === 'admin' && p === 'Xarala2026!') {
     done({ success: true, token: 'demo-token', adminName: 'admin' });
   } else {
@@ -837,7 +837,7 @@ function handleAdminLogin(e) {
 }
 
 function doAdminLogout() {
-  if (IS_GAS && adminToken) google.script.run.adminLogout(adminToken);
+  if (IS_GAS && adminToken) fetch(API_URL,.adminLogout(adminToken);
   adminToken = null; adminState = null; closeModal('adminModal'); showToast('Keluar dari admin.');
 }
 
@@ -861,7 +861,7 @@ function switchAdminTab(tab) {
 
 function loadAdminData() {
   if (IS_GAS) {
-    google.script.run
+    fetch(API_URL,
       .withSuccessHandler(function (d) { adminState = d; renderAdminAll(); })
       .withFailureHandler(function (err) { showToast(err.message); })
       .getAdminData(adminToken);
@@ -976,13 +976,13 @@ function handleSaveMember(e) {
     phone_PRIVATE: document.getElementById('mPhone').value,
     note_PRIVATE: document.getElementById('mNote').value
   };
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); resetMemberForm(); loadAdminData(); loadPublicData(); }).saveMember(adminToken, m);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); resetMemberForm(); loadAdminData(); loadPublicData(); }).saveMember(adminToken, m);
   else showToast('Mode demo: anggota disimpan.');
 }
 
 function removeMember(id) {
   if (!confirm('Hapus anggota ini?')) return;
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).deleteMember(adminToken, id);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).deleteMember(adminToken, id);
 }
 
 function handleAddStructureRole(e) {
@@ -990,7 +990,7 @@ function handleAddStructureRole(e) {
   var el = document.getElementById('newRoleName');
   var role = el.value.trim();
   if (!role) return;
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); el.value = ''; loadAdminData(); loadPublicData(); }).saveStructureItem(adminToken, { role_name: role, member_name: '' });
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); el.value = ''; loadAdminData(); loadPublicData(); }).saveStructureItem(adminToken, { role_name: role, member_name: '' });
   else showToast('Mode demo: jabatan ditambahkan.');
 }
 
@@ -1000,13 +1000,13 @@ function assignStructureById(selEl) {
   var s = null;
   for (var i = 0; i < list.length; i++) { if (String(list[i].id) === String(id)) s = list[i]; }
   if (!s) return;
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadPublicData(); }).saveStructureItem(adminToken, { id: s.id, role_name: s.role_name, order_num: s.order_num, member_name: selEl.value });
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadPublicData(); }).saveStructureItem(adminToken, { id: s.id, role_name: s.role_name, order_num: s.order_num, member_name: selEl.value });
   else showToast('Mode demo: struktur diperbarui.');
 }
 
 function removeStructure(id) {
   if (!confirm('Hapus jabatan ini?')) return;
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).deleteStructureItem(adminToken, id);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).deleteStructureItem(adminToken, id);
 }
 
 function renderAdminPiketEditor() {
@@ -1033,17 +1033,17 @@ function handleSavePiket() {
   var members = [];
   for (var i = 0; i < checked.length; i++) members.push(checked[i].value);
   var tasks = document.getElementById('adminPiketTasks').value.split(',').map(function (s) { return s.trim(); }).filter(Boolean);
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).updatePiketDay(adminToken, day, { members: members, tasks: tasks });
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).updatePiketDay(adminToken, day, { members: members, tasks: tasks });
   else showToast('Mode demo: piket hari ' + day + ' disimpan.');
 }
 
 function modMenfess(id, act) {
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).moderateMenfess(adminToken, id, act);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).moderateMenfess(adminToken, id, act);
   else showToast('Mode demo: status menfess diubah.');
 }
 
 function modGb(id, act) {
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).moderateGuestbook(adminToken, id, act);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).moderateGuestbook(adminToken, id, act);
 }
 
 function handleSaveSettings() {
@@ -1061,7 +1061,7 @@ function handleSaveSettings() {
     show_menfess: String(document.getElementById('tog_show_menfess').checked),
     show_guestbook: String(document.getElementById('tog_show_guestbook').checked)
   };
-  if (IS_GAS) google.script.run.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).updateSettings(adminToken, obj);
+  if (IS_GAS) fetch(API_URL,.withSuccessHandler(function (r) { showToast(r.message); loadAdminData(); loadPublicData(); }).updateSettings(adminToken, obj);
   else showToast('Mode demo: pengaturan disimpan.');
 }
 
